@@ -1,0 +1,330 @@
+[gd_scene format=3 uid="uid://di37vk5chqko2"]
+
+[ext_resource type="Script" uid="uid://ybnmxklxgex3" path="res://scripts/ui/main_menu.gd" id="1_menu"]
+[ext_resource type="Theme" uid="uid://diqny68jpcgvl" path="res://themes/ui_theme.tres" id="2_theme"]
+[ext_resource type="Texture2D" uid="uid://8utdbauesquh" path="res://assets/space_bg.png" id="9_spacebg"]
+[ext_resource type="PackedScene" path="res://scenes/ui/star_icon.tscn" id="10_staricon"]
+[ext_resource type="Texture2D" uid="uid://3w6r52g063dw" path="res://assets/ui/plate_title.png" id="11_plate"]
+[ext_resource type="Texture2D" uid="uid://5wj8fnxe4x1a" path="res://assets/ui/pill_cyan.png" id="12_pillc"]
+[ext_resource type="Texture2D" uid="uid://211543jas06e" path="res://assets/ui/pill_gold.png" id="13_pillg"]
+[ext_resource type="Texture2D" uid="uid://dnr6bu0wjhy4p" path="res://assets/ui/button_danger.png" id="14_dng"]
+[ext_resource type="Texture2D" uid="uid://co5ehmrp10nq3" path="res://assets/ui/button_danger_hover.png" id="15_dngh"]
+[ext_resource type="FontFile" uid="uid://m4fl7jasgv3x" path="res://assets/fonts/Poppins-BoldItalic.ttf" id="16_titlefont"]
+[ext_resource type="Shader" uid="uid://cdt7esf5av834" path="res://shaders/metal_text.gdshader" id="30_metal"]
+[ext_resource type="PackedScene" path="res://scenes/audio_settings.tscn" id="32_audio_settings"]
+
+[sub_resource type="StyleBoxTexture" id="sb_plate"]
+content_margin_left = 18.0
+content_margin_top = 8.0
+content_margin_right = 18.0
+content_margin_bottom = 8.0
+texture = ExtResource("11_plate")
+texture_margin_left = 30.0
+texture_margin_top = 30.0
+texture_margin_right = 30.0
+texture_margin_bottom = 30.0
+
+[sub_resource type="ShaderMaterial" id="mat_metal"]
+shader = ExtResource("30_metal")
+shader_parameter/text_top = 15.0
+shader_parameter/text_bottom = 46.2
+shader_parameter/top_color = Color(1, 0.98, 0.94, 1)
+shader_parameter/mid_color = Color(0.55, 0.6, 0.7, 1)
+shader_parameter/low_color = Color(0.98, 0.8, 0.62, 1)
+
+[sub_resource type="StyleBoxTexture" id="sb_pill_c"]
+content_margin_left = 22.0
+content_margin_top = 4.0
+content_margin_right = 22.0
+content_margin_bottom = 4.0
+texture = ExtResource("12_pillc")
+texture_margin_left = 24.0
+texture_margin_top = 12.0
+texture_margin_right = 24.0
+texture_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxTexture" id="sb_pill_g"]
+content_margin_left = 22.0
+content_margin_top = 4.0
+content_margin_right = 22.0
+content_margin_bottom = 4.0
+texture = ExtResource("13_pillg")
+texture_margin_left = 24.0
+texture_margin_top = 12.0
+texture_margin_right = 24.0
+texture_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxTexture" id="sb_danger"]
+content_margin_left = 16.0
+content_margin_top = 4.0
+content_margin_right = 16.0
+content_margin_bottom = 4.0
+texture = ExtResource("14_dng")
+texture_margin_left = 30.0
+texture_margin_top = 16.0
+texture_margin_right = 30.0
+texture_margin_bottom = 16.0
+
+[sub_resource type="StyleBoxTexture" id="sb_danger_h"]
+content_margin_left = 16.0
+content_margin_top = 4.0
+content_margin_right = 16.0
+content_margin_bottom = 4.0
+texture = ExtResource("15_dngh")
+texture_margin_left = 30.0
+texture_margin_top = 16.0
+texture_margin_right = 30.0
+texture_margin_bottom = 16.0
+
+[node name="MainMenu" type="Control" unique_id=1904051189]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_menu")
+
+[node name="Background" type="TextureRect" parent="." unique_id=714848930]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("9_spacebg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Dim" type="ColorRect" parent="." unique_id=2025885155]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.02, 0.03, 0.09, 0.15)
+
+[node name="ScreenLayout" type="Control" parent="." unique_id=803178152]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MenuPanel" type="PanelContainer" parent="ScreenLayout" unique_id=618992287]
+custom_minimum_size = Vector2(430, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.05
+anchor_right = 0.5
+anchor_bottom = 0.95
+offset_left = -215.0
+offset_right = 215.0
+
+[node name="MenuLayout" type="Control" parent="ScreenLayout/MenuPanel" unique_id=2093688694]
+layout_mode = 2
+
+[node name="TitlePlate" type="Panel" parent="ScreenLayout/MenuPanel/MenuLayout" unique_id=1430617465]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 57.0
+theme_override_styles/panel = SubResource("sb_plate")
+
+[node name="TitleLabel" type="Label" parent="ScreenLayout/MenuPanel/MenuLayout/TitlePlate" unique_id=1518064403]
+unique_name_in_owner = true
+material = SubResource("mat_metal")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.95, 0.5, 0.12, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("16_titlefont")
+theme_override_font_sizes/font_size = 44
+text = "STAR RAIDERS"
+horizontal_alignment = 1
+
+[node name="ScoreRow" type="Control" parent="ScreenLayout/MenuPanel/MenuLayout" unique_id=1645175064]
+layout_mode = 1
+anchor_top = 0.135
+anchor_right = 1.0
+anchor_bottom = 0.222
+
+[node name="BestPill" type="Panel" parent="ScreenLayout/MenuPanel/MenuLayout/ScoreRow" unique_id=586929919]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_right = -4.0
+theme_override_styles/panel = SubResource("sb_pill_c")
+
+[node name="BestScoreLabel" type="Label" parent="ScreenLayout/MenuPanel/MenuLayout/ScoreRow/BestPill" unique_id=316343833]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 5.6299973
+offset_right = -2.0
+offset_bottom = -0.93400574
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.45, 0.92, 1, 1)
+text = "Best Score: 0"
+horizontal_alignment = 1
+
+[node name="StarsPill" type="Panel" parent="ScreenLayout/MenuPanel/MenuLayout/ScoreRow" unique_id=381230219]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+theme_override_styles/panel = SubResource("sb_pill_g")
+
+[node name="StarsLabel" type="Label" parent="ScreenLayout/MenuPanel/MenuLayout/ScoreRow/StarsPill" unique_id=444462553]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -65.5
+offset_top = 6.6299973
+offset_right = 18.5
+offset_bottom = 6.6299973
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.72, 0.28, 1)
+text = "Stars: 0"
+horizontal_alignment = 1
+
+[node name="StarIcon" parent="ScreenLayout/MenuPanel/MenuLayout/ScoreRow/StarsPill" unique_id=1879665673 instance=ExtResource("10_staricon")]
+custom_minimum_size = Vector2(22, 22)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 34.0
+offset_top = -11.0
+offset_right = 56.0
+offset_bottom = 11.0
+
+[node name="StartButton" type="Button" parent="ScreenLayout/MenuPanel/MenuLayout" unique_id=1736114245]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 48)
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.234
+anchor_right = 1.0
+anchor_bottom = 0.338
+theme_override_font_sizes/font_size = 18
+text = "Start"
+
+[node name="ShopButton" type="Button" parent="ScreenLayout/MenuPanel/MenuLayout" unique_id=800617464]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 48)
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.35
+anchor_right = 1.0
+anchor_bottom = 0.454
+theme_override_font_sizes/font_size = 18
+text = "Shop"
+
+[node name="QuitButton" type="Button" parent="ScreenLayout/MenuPanel/MenuLayout" unique_id=250361031]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 48)
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.466
+anchor_right = 1.0
+anchor_bottom = 0.57
+theme_override_font_sizes/font_size = 18
+text = "Quit"
+
+[node name="TutorialButton" type="Button" parent="ScreenLayout/MenuPanel/MenuLayout" unique_id=423279801]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 48)
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.582
+anchor_right = 1.0
+anchor_bottom = 0.686
+theme_override_font_sizes/font_size = 18
+text = "How to Play"
+
+[node name="AudioSettingsButton" type="Button" parent="ScreenLayout/MenuPanel/MenuLayout" unique_id=1811183116]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 48)
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.698
+anchor_right = 1.0
+anchor_bottom = 0.802
+theme_override_font_sizes/font_size = 18
+text = "Audio Settings"
+
+[node name="StatusLabel" type="Label" parent="ScreenLayout/MenuPanel/MenuLayout" unique_id=85875288]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.814
+anchor_right = 1.0
+anchor_bottom = 0.877
+offset_left = 6.0
+offset_top = -8.067993
+offset_right = 6.0
+offset_bottom = 1.8260193
+theme_override_colors/font_color = Color(0.68, 0.71, 0.78, 1)
+theme_override_font_sizes/font_size = 12
+text = "Space / tap: start
+Next score goal: 25  |  15 more stars to Blue Plasma"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="ResetProgressButton" type="Button" parent="ScreenLayout/MenuPanel/MenuLayout" unique_id=22591382]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 48)
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.889
+anchor_right = 1.0
+anchor_bottom = 0.993
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("sb_danger")
+theme_override_styles/pressed = SubResource("sb_danger_h")
+theme_override_styles/hover = SubResource("sb_danger_h")
+text = "Reset Progress"
+
+[node name="ResetConfirmation" type="ConfirmationDialog" parent="." unique_id=630308755]
+unique_name_in_owner = true
+title = "Reset Progress"
+ok_button_text = "Reset"
+dialog_text = "Reset all progress? This cannot be undone."
+
+[node name="TutorialDialog" type="AcceptDialog" parent="." unique_id=732386541]
+unique_name_in_owner = true
+title = "How to Play"
+ok_button_text = "Got it"
+dialog_text = "1. Press Space or tap to jump.
+2. Fly through the gaps between asteroids.
+3. Grab the bonus stars for more points.
+4. Spend stars in the shop for skins, ships, trails, and shields.
+5. Use a shield before a run to absorb one crash."
+
+[node name="AudioSettings" parent="." unique_id=1195909585 instance=ExtResource("32_audio_settings")]
+layout_mode = 1

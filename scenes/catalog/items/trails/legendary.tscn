@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/data/shop_catalog_item.gd" id="1_item"]
+
+[node name="Legendary" type="Node2D"]
+script = ExtResource("1_item")
+category = "trail"
+item_id = "legendary"
+item_name = "Cosmic Inferno"
+price = 100
+item_color = Color(1.0, 0.37254902, 0.81568627, 1.0)
+description = "A blazing storm of fire and lightning."
+trail_flame = Array[Color]([Color(1.0, 0.94117647, 0.69019608, 1.0), Color(1.0, 0.60392157, 0.18039216, 1.0), Color(1.0, 0.23921569, 0.43137255, 1.0), Color(0.64705882, 0.23137255, 1.0, 1.0), Color(0.2, 0.1, 0.8, 0.0)])
+trail_spark = Array[Color]([Color(1.0, 0.84705882, 0.41960784, 1.0), Color(1.0, 0.37254902, 0.81568627, 1.0), Color(0.5, 0.3, 1.0, 0.0)])
+trail_second = Array[Color]([Color(1.0, 1.0, 1.0, 1.0), Color(0.37254902, 0.87843137, 1.0, 1.0), Color(0.47843137, 0.29411765, 1.0, 1.0), Color(0.4, 0.1, 0.9, 0.0)])

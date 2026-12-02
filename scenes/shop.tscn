@@ -1,0 +1,446 @@
+[gd_scene format=3 uid="uid://jm0r2jdjapi6"]
+
+[ext_resource type="Script" uid="uid://cp3q84nocofpc" path="res://scripts/ui/shop.gd" id="1_shop"]
+[ext_resource type="Theme" uid="uid://diqny68jpcgvl" path="res://themes/ui_theme.tres" id="2_theme"]
+[ext_resource type="Texture2D" uid="uid://8utdbauesquh" path="res://assets/space_bg.png" id="9_spacebg"]
+[ext_resource type="PackedScene" path="res://scenes/ui/star_icon.tscn" id="10_staricon"]
+[ext_resource type="Texture2D" uid="uid://4bomm8jjh18y" path="res://assets/ui/panel_metal.png" id="11_panel"]
+[ext_resource type="Texture2D" uid="uid://211543jas06e" path="res://assets/ui/pill_gold.png" id="12_pillg"]
+[ext_resource type="Texture2D" uid="uid://5wj8fnxe4x1a" path="res://assets/ui/pill_cyan.png" id="13_pillc"]
+[ext_resource type="Texture2D" uid="uid://csia87g84sl7y" path="res://assets/ui/panel_dark.png" id="14_dark"]
+[ext_resource type="FontFile" uid="uid://m4fl7jasgv3x" path="res://assets/fonts/Poppins-BoldItalic.ttf" id="15_titlefont"]
+[ext_resource type="Shader" uid="uid://cdt7esf5av834" path="res://shaders/metal_text.gdshader" id="30_metal"]
+[ext_resource type="PackedScene" path="res://scenes/ui/shop_preview.tscn" id="31_preview"]
+[ext_resource type="AudioStream" uid="uid://doxy0s8ukw48v" path="res://audio/score.wav" id="32_purchase_sound"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxFlat_shop_panel"]
+content_margin_left = 20.0
+content_margin_top = 14.0
+content_margin_right = 20.0
+content_margin_bottom = 14.0
+texture = ExtResource("11_panel")
+texture_margin_left = 36.0
+texture_margin_top = 36.0
+texture_margin_right = 36.0
+texture_margin_bottom = 36.0
+
+[sub_resource type="ShaderMaterial" id="mat_metal"]
+shader = ExtResource("30_metal")
+shader_parameter/text_top = 9.5
+shader_parameter/text_bottom = 29.4
+shader_parameter/top_color = Color(1, 0.98, 0.94, 1)
+shader_parameter/mid_color = Color(0.55, 0.6, 0.7, 1)
+shader_parameter/low_color = Color(0.98, 0.8, 0.62, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxFlat_pill_stars"]
+content_margin_left = 18.0
+content_margin_top = 4.0
+content_margin_right = 18.0
+content_margin_bottom = 4.0
+texture = ExtResource("12_pillg")
+texture_margin_left = 24.0
+texture_margin_top = 12.0
+texture_margin_right = 24.0
+texture_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxFlat_pill_balance"]
+content_margin_left = 18.0
+content_margin_top = 4.0
+content_margin_right = 18.0
+content_margin_bottom = 4.0
+texture = ExtResource("13_pillc")
+texture_margin_left = 24.0
+texture_margin_top = 12.0
+texture_margin_right = 24.0
+texture_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxFlat_preview"]
+content_margin_left = 14.0
+content_margin_top = 12.0
+content_margin_right = 14.0
+content_margin_bottom = 12.0
+texture = ExtResource("14_dark")
+texture_margin_left = 28.0
+texture_margin_top = 28.0
+texture_margin_right = 28.0
+texture_margin_bottom = 28.0
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_tabs"]
+
+[node name="Shop" type="Control" unique_id=591329472]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_shop")
+
+[node name="Background" type="TextureRect" parent="." unique_id=729843805]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("9_spacebg")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Dim" type="ColorRect" parent="." unique_id=1685268267]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.02, 0.03, 0.09, 0.25)
+
+[node name="ScreenMargin" type="Control" parent="." unique_id=1008395049]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ShopPanel" type="PanelContainer" parent="ScreenMargin" unique_id=1182256096]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 6.0
+offset_right = -10.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_shop_panel")
+
+[node name="ShopLayout" type="Control" parent="ScreenMargin/ShopPanel" unique_id=1227399727]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="ScreenMargin/ShopPanel/ShopLayout" unique_id=2051911556]
+material = SubResource("mat_metal")
+layout_mode = 1
+offset_left = 14.0
+offset_top = 4.0
+offset_right = 314.0
+offset_bottom = 46.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.95, 0.5, 0.12, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("15_titlefont")
+theme_override_font_sizes/font_size = 28
+text = "Star Raiders Shop"
+
+[node name="StarsPill" type="PanelContainer" parent="ScreenMargin/ShopPanel/ShopLayout" unique_id=872184364]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -330.0
+offset_top = 4.0
+offset_right = -200.0
+offset_bottom = 44.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_pill_stars")
+
+[node name="StarsRow" type="Control" parent="ScreenMargin/ShopPanel/ShopLayout/StarsPill" unique_id=161218785]
+layout_mode = 2
+
+[node name="StarIcon" parent="ScreenMargin/ShopPanel/ShopLayout/StarsPill/StarsRow" unique_id=1886043180 instance=ExtResource("10_staricon")]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -36.0
+offset_top = -12.0
+offset_right = -12.0
+offset_bottom = 12.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="StarsLabel" type="Label" parent="ScreenMargin/ShopPanel/ShopLayout/StarsPill/StarsRow" unique_id=97020241]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -8.0
+offset_top = 3.0
+offset_right = -36.0
+offset_bottom = 3.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.72, 0.28, 1)
+theme_override_font_sizes/font_size = 20
+text = "0"
+horizontal_alignment = 1
+
+[node name="BalancePill" type="Panel" parent="ScreenMargin/ShopPanel/ShopLayout" unique_id=505303440]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -190.0
+offset_top = 4.0
+offset_right = -14.0
+offset_bottom = 44.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_pill_balance")
+
+[node name="BalanceLabel" type="Label" parent="ScreenMargin/ShopPanel/ShopLayout/BalancePill" unique_id=2114022319]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = 6.0
+offset_right = 2.0
+offset_bottom = 6.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.45, 0.92, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "$10.00"
+horizontal_alignment = 1
+
+[node name="Body" type="Control" parent="ScreenMargin/ShopPanel/ShopLayout" unique_id=973937982]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = 54.0
+offset_right = -12.0
+offset_bottom = -78.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PreviewPanel" type="PanelContainer" parent="ScreenMargin/ShopPanel/ShopLayout/Body" unique_id=1356344220]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.36
+anchor_bottom = 1.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_preview")
+
+[node name="PreviewLayout" type="Control" parent="ScreenMargin/ShopPanel/ShopLayout/Body/PreviewPanel" unique_id=987258167]
+layout_mode = 2
+
+[node name="PreviewTitle" type="Label" parent="ScreenMargin/ShopPanel/ShopLayout/Body/PreviewPanel/PreviewLayout" unique_id=1371580046]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 8.0
+offset_top = 4.0
+offset_right = -8.0
+offset_bottom = 32.0
+theme_override_font_sizes/font_size = 20
+text = "Preview"
+horizontal_alignment = 1
+text_overrun_behavior = 3
+
+[node name="PreviewStage" type="Control" parent="ScreenMargin/ShopPanel/ShopLayout/Body/PreviewPanel/PreviewLayout" unique_id=1853894258]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 130)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 38.0
+offset_right = -8.0
+offset_bottom = -58.0
+mouse_filter = 2
+
+[node name="PreviewViewportContainer" type="SubViewportContainer" parent="ScreenMargin/ShopPanel/ShopLayout/Body/PreviewPanel/PreviewLayout/PreviewStage" unique_id=695437189]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+stretch = true
+
+[node name="PreviewViewport" type="SubViewport" parent="ScreenMargin/ShopPanel/ShopLayout/Body/PreviewPanel/PreviewLayout/PreviewStage/PreviewViewportContainer" unique_id=1108078778]
+unique_name_in_owner = true
+handle_input_locally = false
+size = Vector2i(271, 248)
+render_target_update_mode = 4
+
+[node name="PreviewWorld" parent="ScreenMargin/ShopPanel/ShopLayout/Body/PreviewPanel/PreviewLayout/PreviewStage/PreviewViewportContainer/PreviewViewport" unique_id=648930348 instance=ExtResource("31_preview")]
+unique_name_in_owner = true
+
+[node name="PreviewInfo" type="Label" parent="ScreenMargin/ShopPanel/ShopLayout/Body/PreviewPanel/PreviewLayout" unique_id=68088308]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = -54.0
+offset_right = -8.0
+offset_bottom = -8.0
+theme_override_colors/font_color = Color(0.78, 0.84, 0.95, 1)
+theme_override_font_sizes/font_size = 14
+text = "Tap an item to preview it."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="RightColumn" type="Control" parent="ScreenMargin/ShopPanel/ShopLayout/Body" unique_id=2064356949]
+layout_mode = 1
+anchor_left = 0.38
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="TabBar" type="Control" parent="ScreenMargin/ShopPanel/ShopLayout/Body/RightColumn" unique_id=95465612]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 44.0
+
+[node name="ShipsTab" type="Button" parent="ScreenMargin/ShopPanel/ShopLayout/Body/RightColumn/TabBar" unique_id=1075261147]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.333333
+anchor_bottom = 1.0
+offset_right = -4.0
+toggle_mode = true
+button_group = SubResource("ButtonGroup_tabs")
+text = "Ships"
+
+[node name="TrailsTab" type="Button" parent="ScreenMargin/ShopPanel/ShopLayout/Body/RightColumn/TabBar" unique_id=1597324992]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.333333
+anchor_right = 0.666667
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_right = -2.0
+toggle_mode = true
+button_group = SubResource("ButtonGroup_tabs")
+text = "Trails"
+
+[node name="ShieldsTab" type="Button" parent="ScreenMargin/ShopPanel/ShopLayout/Body/RightColumn/TabBar" unique_id=487789661]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.666667
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+toggle_mode = true
+button_group = SubResource("ButtonGroup_tabs")
+text = "Shields"
+
+[node name="ItemScroll" type="ScrollContainer" parent="ScreenMargin/ShopPanel/ShopLayout/Body/RightColumn" unique_id=1824692308]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 50.0
+horizontal_scroll_mode = 0
+scroll_deadzone = 8
+
+[node name="ItemList" type="VBoxContainer" parent="ScreenMargin/ShopPanel/ShopLayout/Body/RightColumn/ItemScroll" unique_id=1398975811]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="UseShieldToggle" type="CheckButton" parent="ScreenMargin/ShopPanel/ShopLayout/Body/RightColumn/ItemScroll/ItemList" unique_id=1342657765]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+text = "Use a shield next run"
+
+[node name="ModelCards" type="VBoxContainer" parent="ScreenMargin/ShopPanel/ShopLayout/Body/RightColumn/ItemScroll/ItemList" unique_id=578294177]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TrailCards" type="VBoxContainer" parent="ScreenMargin/ShopPanel/ShopLayout/Body/RightColumn/ItemScroll/ItemList" unique_id=256916334]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ShieldCards" type="VBoxContainer" parent="ScreenMargin/ShopPanel/ShopLayout/Body/RightColumn/ItemScroll/ItemList" unique_id=51303324]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="BottomButtons" type="Control" parent="ScreenMargin/ShopPanel/ShopLayout" unique_id=148199275]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = -68.0
+offset_right = -12.0
+offset_bottom = -16.0
+
+[node name="GetMoreStarsButton" type="Button" parent="ScreenMargin/ShopPanel/ShopLayout/BottomButtons" unique_id=1512119378]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 52)
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_right = -6.0
+text = "Get More Stars"
+
+[node name="BackButton" type="Button" parent="ScreenMargin/ShopPanel/ShopLayout/BottomButtons" unique_id=373314032]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 52)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+text = "Back"
+
+[node name="FooterLabel" type="Label" parent="ScreenMargin/ShopPanel/ShopLayout" unique_id=1531117188]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -14.0
+offset_bottom = 8.0
+theme_override_colors/font_color = Color(0.68, 0.71, 0.78, 1)
+theme_override_font_sizes/font_size = 12
+text = "Simulated store. No real payments are made."
+horizontal_alignment = 1
+
+[node name="PurchaseConfirmation" type="ConfirmationDialog" parent="." unique_id=127690432]
+unique_name_in_owner = true
+title = "Confirm Purchase"
+ok_button_text = "Yes"
+cancel_button_text = "No"
+
+[node name="PurchaseAudio" type="AudioStreamPlayer" parent="." unique_id=2088611531]
+unique_name_in_owner = true
+stream = ExtResource("32_purchase_sound")

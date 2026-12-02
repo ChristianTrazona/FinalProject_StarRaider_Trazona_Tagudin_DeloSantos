@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/data/shop_catalog_item.gd" id="1_item"]
+[ext_resource type="Texture2D" path="res://assets/ships/neon.png" id="2_texture"]
+
+[node name="Neon" type="Node2D"]
+script = ExtResource("1_item")
+category = "model"
+item_id = "neon"
+item_name = "Neon Core"
+price = 65
+item_color = Color(0.22352941, 1.0, 0.71372549, 1.0)
+description = "Glowing reactor core that lights up the dark. Cosmetic only."
+width = 62.0
+thruster_y = 9.0
+paint_hue = 0.12
+
+[node name="Visual" type="Sprite2D" parent="."]
+texture = ExtResource("2_texture")

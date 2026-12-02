@@ -1,0 +1,248 @@
+[gd_scene format=3 uid="uid://bmg5r0dydaep3"]
+
+[ext_resource type="Script" uid="uid://dp0ipvd0mkuir" path="res://scripts/ui/star_store.gd" id="1_store"]
+[ext_resource type="Theme" uid="uid://diqny68jpcgvl" path="res://themes/ui_theme.tres" id="2_theme"]
+[ext_resource type="Texture2D" uid="uid://8utdbauesquh" path="res://assets/space_bg.png" id="9_spacebg"]
+[ext_resource type="PackedScene" path="res://scenes/ui/star_icon.tscn" id="10_staricon"]
+[ext_resource type="Texture2D" uid="uid://211543jas06e" path="res://assets/ui/pill_gold.png" id="12_pillg"]
+[ext_resource type="Texture2D" uid="uid://5wj8fnxe4x1a" path="res://assets/ui/pill_cyan.png" id="13_pillc"]
+[ext_resource type="FontFile" uid="uid://m4fl7jasgv3x" path="res://assets/fonts/Poppins-BoldItalic.ttf" id="15_titlefont"]
+[ext_resource type="Shader" uid="uid://cdt7esf5av834" path="res://shaders/metal_text.gdshader" id="30_metal"]
+
+[sub_resource type="ShaderMaterial" id="mat_metal"]
+shader = ExtResource("30_metal")
+shader_parameter/text_top = 12.2
+shader_parameter/text_bottom = 37.8
+shader_parameter/top_color = Color(1, 0.98, 0.94, 1)
+shader_parameter/mid_color = Color(0.55, 0.6, 0.7, 1)
+shader_parameter/low_color = Color(0.98, 0.8, 0.62, 1)
+
+[sub_resource type="StyleBoxTexture" id="sb_pill_g"]
+content_margin_left = 20.0
+content_margin_top = 4.0
+content_margin_right = 20.0
+content_margin_bottom = 4.0
+texture = ExtResource("12_pillg")
+texture_margin_left = 24.0
+texture_margin_top = 12.0
+texture_margin_right = 24.0
+texture_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxTexture" id="sb_pill_c"]
+content_margin_left = 20.0
+content_margin_top = 4.0
+content_margin_right = 20.0
+content_margin_bottom = 4.0
+texture = ExtResource("13_pillc")
+texture_margin_left = 24.0
+texture_margin_top = 12.0
+texture_margin_right = 24.0
+texture_margin_bottom = 12.0
+
+[node name="StarStore" type="Control" unique_id=1616846812]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_store")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1277792798]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("9_spacebg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Dim" type="ColorRect" parent="." unique_id=17764341]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.02, 0.03, 0.09, 0.5)
+
+[node name="StorePanel" type="PanelContainer" parent="." unique_id=116850215]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 10.0
+offset_right = -20.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="StoreLayout" type="Control" parent="StorePanel" unique_id=1113419163]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="StorePanel/StoreLayout" unique_id=1710313228]
+material = SubResource("mat_metal")
+layout_mode = 0
+anchor_right = 1.0
+offset_top = 8.0
+offset_bottom = 50.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.95, 0.5, 0.12, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("15_titlefont")
+theme_override_font_sizes/font_size = 36
+text = "Star Store"
+horizontal_alignment = 1
+
+[node name="StarsPill" type="Panel" parent="StorePanel/StoreLayout" unique_id=1040916715]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.2
+anchor_right = 0.5
+offset_top = 56.0
+offset_right = -6.0
+offset_bottom = 100.0
+theme_override_styles/panel = SubResource("sb_pill_g")
+
+[node name="StarIcon" parent="StorePanel/StoreLayout/StarsPill" unique_id=493753061 instance=ExtResource("10_staricon")]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -34.0
+offset_top = -12.0
+offset_right = -10.0
+offset_bottom = 12.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="StarsLabel" type="Label" parent="StorePanel/StoreLayout/StarsPill" unique_id=1018942100]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.3999939
+offset_top = 7.0
+offset_right = -31.600006
+offset_bottom = 7.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.72, 0.28, 1)
+theme_override_font_sizes/font_size = 20
+text = "Stars: 0"
+horizontal_alignment = 1
+
+[node name="BalancePill" type="Panel" parent="StorePanel/StoreLayout" unique_id=909390840]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.8
+offset_left = 6.0
+offset_top = 56.0
+offset_bottom = 100.0
+theme_override_styles/panel = SubResource("sb_pill_c")
+
+[node name="BalanceLabel" type="Label" parent="StorePanel/StoreLayout/BalancePill" unique_id=655900802]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = 7.0
+offset_right = 2.0
+offset_bottom = 7.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.45, 0.92, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "Balance: $10.00"
+horizontal_alignment = 1
+
+[node name="PackScroll" type="ScrollContainer" parent="StorePanel/StoreLayout" unique_id=919284777]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 32.0
+offset_top = 112.0
+offset_right = -32.0
+offset_bottom = -128.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 0
+
+[node name="PackCards" type="GridContainer" parent="StorePanel/StoreLayout/PackScroll" unique_id=1279217571]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 12
+columns = 3
+
+[node name="StatusLabel" type="Label" parent="StorePanel/StoreLayout" unique_id=338558468]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = -122.0
+offset_bottom = -92.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+
+[node name="AddFundsButton" type="Button" parent="StorePanel/StoreLayout" unique_id=1366993823]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(180, 48)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -200.0
+offset_top = -82.0
+offset_right = -20.0
+offset_bottom = -34.0
+grow_horizontal = 2
+text = "Add Funds"
+
+[node name="BackButton" type="Button" parent="StorePanel/StoreLayout" unique_id=794900785]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 48)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -100.0
+offset_top = 407.0
+offset_right = 80.0
+offset_bottom = 455.0
+grow_horizontal = 2
+text = "Back to Shop"
+
+[node name="FooterLabel" type="Label" parent="StorePanel/StoreLayout" unique_id=1768132422]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = -30.0
+offset_bottom = -8.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.68, 0.71, 0.78, 1)
+theme_override_font_sizes/font_size = 13
+text = "Simulated store. No real payments are made."
+horizontal_alignment = 1
+
+[node name="PackConfirmation" type="ConfirmationDialog" parent="." unique_id=1600832632]
+unique_name_in_owner = true
+title = "Confirm Purchase"
+ok_button_text = "Pay"

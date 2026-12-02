@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/data/shop_catalog_item.gd" id="1_item"]
+
+[node name="Default" type="Node2D"]
+script = ExtResource("1_item")
+category = "skin"
+item_id = "default"
+item_name = "Original Red"
+item_color = Color(0.83921569, 0.16470588, 0.18823529, 1.0)
+description = "Classic factory paint."

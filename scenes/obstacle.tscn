@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://pi1y6ssa4hsa"]
+
+[ext_resource type="Script" uid="uid://b35tp3hnlsjix" path="res://scripts/gameplay/obstacle.gd" id="1_obstacle"]
+[ext_resource type="Texture2D" uid="uid://c6lhkacvydg5f" path="res://assets/star1.png" id="2_drdry"]
+[ext_resource type="Texture2D" path="res://assets/asteroid_pillar.png" id="3_pillar"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_top"]
+resource_local_to_scene = true
+size = Vector2(76, 250)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bottom"]
+resource_local_to_scene = true
+size = Vector2(76, 250)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_star"]
+radius = 18.0
+
+[node name="AsteroidPair" type="Area2D" unique_id=923601400]
+collision_layer = 2
+script = ExtResource("1_obstacle")
+
+[node name="TopVisual" type="Polygon2D" parent="." unique_id=659443510]
+color = Color(0.38, 0.43, 0.55, 1)
+
+[node name="BottomVisual" type="Polygon2D" parent="." unique_id=2006031081]
+color = Color(0.38, 0.43, 0.55, 1)
+
+[node name="TopCollision" type="CollisionShape2D" parent="." unique_id=2101276243]
+shape = SubResource("RectangleShape2D_top")
+
+[node name="BottomCollision" type="CollisionShape2D" parent="." unique_id=1122486829]
+shape = SubResource("RectangleShape2D_bottom")
+
+[node name="TopSprite" type="Sprite2D" parent="." unique_id=1331412828]
+visible = false
+texture = ExtResource("3_pillar")
+
+[node name="BottomSprite" type="Sprite2D" parent="." unique_id=2078937]
+visible = false
+texture = ExtResource("3_pillar")
+
+[node name="StarArea" type="Area2D" parent="." unique_id=17264328]
+
+[node name="StarCollision" type="CollisionShape2D" parent="StarArea" unique_id=564520467]
+shape = SubResource("CircleShape2D_star")
+
+[node name="StarVisual" type="Polygon2D" parent="StarArea" unique_id=1078189456]
+color = Color(1, 0.85, 0.25, 1)
+polygon = PackedVector2Array(0, -18, 5, -6, 18, -5, 8, 3, 11, 16, 0, 9, -11, 16, -8, 3, -18, -5, -5, -6)
+
+[node name="StarPicture" type="Sprite2D" parent="StarArea/StarVisual" unique_id=1261235934]
+position = Vector2(-7.748604e-07, -1.1920929e-06)
+scale = Vector2(0.07, 0.08)
+texture = ExtResource("2_drdry")

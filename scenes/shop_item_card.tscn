@@ -1,0 +1,196 @@
+[gd_scene format=3 uid="uid://pvfls3y0hbxo"]
+
+[ext_resource type="Script" uid="uid://cfnrync1kkpf4" path="res://scripts/ui/shop_item_card.gd" id="1_card"]
+[ext_resource type="Theme" uid="uid://diqny68jpcgvl" path="res://themes/ui_theme.tres" id="2_theme"]
+[ext_resource type="PackedScene" path="res://scenes/ship_icon.tscn" id="3_ship_icon"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_card_available"]
+bg_color = Color(0.07, 0.1, 0.22, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.2, 0.35, 0.5, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_card_selected"]
+bg_color = Color(0.09, 0.14, 0.28, 0.96)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.3, 0.55, 0.8, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_tag_equipped"]
+bg_color = Color(0.16, 0.62, 0.32, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+content_margin_left = 8.0
+content_margin_top = 1.0
+content_margin_right = 8.0
+content_margin_bottom = 1.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_tag_owned"]
+bg_color = Color(0.28, 0.42, 0.65, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+content_margin_left = 8.0
+content_margin_top = 1.0
+content_margin_right = 8.0
+content_margin_bottom = 1.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_tag_locked"]
+bg_color = Color(0.5, 0.22, 0.28, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+content_margin_left = 8.0
+content_margin_top = 1.0
+content_margin_right = 8.0
+content_margin_bottom = 1.0
+
+[node name="ShopItemCard" type="PanelContainer" unique_id=1352547396]
+custom_minimum_size = Vector2(0, 84)
+theme = ExtResource("2_theme")
+script = ExtResource("1_card")
+available_card_style = SubResource("StyleBox_card_available")
+selected_card_style = SubResource("StyleBox_card_selected")
+equipped_tag_style = SubResource("StyleBox_tag_equipped")
+owned_tag_style = SubResource("StyleBox_tag_owned")
+locked_tag_style = SubResource("StyleBox_tag_locked")
+tap_distance = 12.0
+
+[node name="Row" type="Control" parent="." unique_id=434666904]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="ItemIcon" type="Control" parent="Row" unique_id=1809645899]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -22.0
+offset_right = 84.0
+offset_bottom = 22.0
+mouse_filter = 2
+
+[node name="ItemSwatch" type="ColorRect" parent="Row/ItemIcon"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -22.0
+offset_right = 44.0
+offset_bottom = 22.0
+mouse_filter = 2
+color = Color(0.95, 0.42, 0.2, 1)
+
+[node name="ShipIcon" parent="Row/ItemIcon" instance=ExtResource("3_ship_icon")]
+
+[node name="ItemText" type="Control" parent="Row" unique_id=1267392912]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 96.0
+offset_right = -166.0
+mouse_filter = 2
+
+[node name="NameRow" type="Control" parent="Row/ItemText"]
+layout_mode = 1
+anchor_right = 1.0
+offset_top = 3.0
+offset_bottom = 25.0
+mouse_filter = 2
+
+[node name="NameLabel" type="Label" parent="Row/ItemText/NameRow" unique_id=383496083]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_right = 0.72
+anchor_bottom = 1.0
+text = "Item Name"
+
+[node name="StateTag" type="Label" parent="Row/ItemText/NameRow"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchor_left = 0.72
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_font_sizes/font_size = 12
+text = "OWNED"
+
+[node name="DescLabel" type="Label" parent="Row/ItemText"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_right = 1.0
+offset_top = 25.0
+offset_bottom = 44.0
+theme_override_colors/font_color = Color(0.78, 0.84, 0.95, 1)
+theme_override_font_sizes/font_size = 13
+text = "Description"
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="PriceRow" type="Control" parent="Row/ItemText"]
+layout_mode = 1
+anchor_right = 1.0
+offset_top = 47.0
+offset_bottom = 67.0
+mouse_filter = 2
+
+[node name="PriceLabel" type="Label" parent="Row/ItemText/PriceRow" unique_id=1265000619]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_right = 0.45
+anchor_bottom = 1.0
+theme_override_colors/font_color = Color(1, 0.84, 0.35, 1)
+theme_override_font_sizes/font_size = 15
+text = "0 stars"
+
+[node name="ProgressBar" type="ProgressBar" parent="Row/ItemText/PriceRow"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(110, 10)
+layout_mode = 1
+anchor_left = 0.45
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -5.0
+offset_bottom = 5.0
+max_value = 1.0
+show_percentage = false
+
+[node name="ActionButton" type="Button" parent="Row" unique_id=1919023842]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 52)
+layout_mode = 1
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -156.0
+offset_top = -26.0
+offset_right = -6.0
+offset_bottom = 26.0
+text = "Buy"

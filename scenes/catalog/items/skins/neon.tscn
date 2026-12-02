@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/data/shop_catalog_item.gd" id="1_item"]
+
+[node name="Neon" type="Node2D"]
+script = ExtResource("1_item")
+category = "skin"
+item_id = "neon"
+item_name = "Neon Green"
+price = 50
+item_color = Color(0.22352941, 1.0, 0.71372549, 1.0)
+description = "Repaints your ship's accent panels."
+recolor = true

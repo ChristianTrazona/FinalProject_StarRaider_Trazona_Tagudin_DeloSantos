@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/data/shop_catalog.gd" id="1_catalog"]
+[ext_resource type="PackedScene" path="res://scenes/catalog/items/ships/cruiser.tscn" id="2_cruiser"]
+[ext_resource type="PackedScene" path="res://scenes/catalog/items/ships/striker.tscn" id="3_striker"]
+[ext_resource type="PackedScene" path="res://scenes/catalog/items/ships/azure.tscn" id="4_azure"]
+[ext_resource type="PackedScene" path="res://scenes/catalog/items/ships/neon.tscn" id="5_neon"]
+[ext_resource type="PackedScene" path="res://scenes/catalog/items/ships/violet.tscn" id="6_violet"]
+[ext_resource type="PackedScene" path="res://scenes/catalog/items/ships/royal.tscn" id="7_royal"]
+[ext_resource type="PackedScene" path="res://scenes/catalog/items/skins/default.tscn" id="8_default"]
+[ext_resource type="PackedScene" path="res://scenes/catalog/items/skins/ocean.tscn" id="9_ocean"]
+[ext_resource type="PackedScene" path="res://scenes/catalog/items/skins/gold.tscn" id="10_gold"]
+[ext_resource type="PackedScene" path="res://scenes/catalog/items/skins/violet.tscn" id="11_violet_skin"]
+[ext_resource type="PackedScene" path="res://scenes/catalog/items/skins/neon.tscn" id="12_neon_skin"]
+[ext_resource type="PackedScene" path="res://scenes/catalog/items/trails/orange.tscn" id="13_orange"]
+[ext_resource type="PackedScene" path="res://scenes/catalog/items/trails/blue.tscn" id="14_blue"]
+[ext_resource type="PackedScene" path="res://scenes/catalog/items/trails/green.tscn" id="15_green"]
+[ext_resource type="PackedScene" path="res://scenes/catalog/items/trails/legendary.tscn" id="16_legendary"]
+[ext_resource type="PackedScene" path="res://scenes/catalog/items/shields/shield.tscn" id="17_shield"]
+[ext_resource type="PackedScene" path="res://scenes/catalog/items/star_packs/starter.tscn" id="18_starter"]
+[ext_resource type="PackedScene" path="res://scenes/catalog/items/star_packs/value.tscn" id="19_value"]
+[ext_resource type="PackedScene" path="res://scenes/catalog/items/star_packs/mega.tscn" id="20_mega"]
+
+[node name="ShopCatalog" type="Node"]
+script = ExtResource("1_catalog")
+models = Array[PackedScene]([ExtResource("2_cruiser"), ExtResource("3_striker"), ExtResource("4_azure"), ExtResource("5_neon"), ExtResource("6_violet"), ExtResource("7_royal")])
+skins = Array[PackedScene]([ExtResource("8_default"), ExtResource("9_ocean"), ExtResource("10_gold"), ExtResource("11_violet_skin"), ExtResource("12_neon_skin")])
+trails = Array[PackedScene]([ExtResource("13_orange"), ExtResource("14_blue"), ExtResource("15_green"), ExtResource("16_legendary")])
+shields = Array[PackedScene]([ExtResource("17_shield")])
+star_packs = Array[PackedScene]([ExtResource("18_starter"), ExtResource("19_value"), ExtResource("20_mega")])

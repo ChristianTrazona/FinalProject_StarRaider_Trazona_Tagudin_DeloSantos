@@ -1,0 +1,81 @@
+[gd_resource type="Theme" format=3 uid="uid://diqny68jpcgvl"]
+
+[ext_resource type="FontFile" uid="uid://cvcgm5wiiuyt3" path="res://assets/fonts/Poppins-Medium.ttf" id="f_med"]
+[ext_resource type="Texture2D" uid="uid://k22qudiu01cx" path="res://assets/ui/button_disabled.png" id="t_bd"]
+[ext_resource type="Texture2D" uid="uid://b41b7iumaj8t7" path="res://assets/ui/button_hover.png" id="t_bh"]
+[ext_resource type="Texture2D" uid="uid://bvbigam4w7dnb" path="res://assets/ui/button_normal.png" id="t_bn"]
+[ext_resource type="Texture2D" uid="uid://g0bju63qk2gd" path="res://assets/ui/button_pressed.png" id="t_bp"]
+[ext_resource type="Texture2D" uid="uid://4bomm8jjh18y" path="res://assets/ui/panel_metal.png" id="t_pm"]
+
+[sub_resource type="StyleBoxTexture" id="sb_bd"]
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+texture = ExtResource("t_bd")
+texture_margin_left = 30.0
+texture_margin_top = 16.0
+texture_margin_right = 30.0
+texture_margin_bottom = 16.0
+
+[sub_resource type="StyleBoxEmpty" id="sb_empty"]
+
+[sub_resource type="StyleBoxTexture" id="sb_bh"]
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+texture = ExtResource("t_bh")
+texture_margin_left = 30.0
+texture_margin_top = 16.0
+texture_margin_right = 30.0
+texture_margin_bottom = 16.0
+
+[sub_resource type="StyleBoxTexture" id="sb_bn"]
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+texture = ExtResource("t_bn")
+texture_margin_left = 30.0
+texture_margin_top = 16.0
+texture_margin_right = 30.0
+texture_margin_bottom = 16.0
+
+[sub_resource type="StyleBoxTexture" id="sb_bp"]
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+texture = ExtResource("t_bp")
+texture_margin_left = 30.0
+texture_margin_top = 16.0
+texture_margin_right = 30.0
+texture_margin_bottom = 16.0
+
+[sub_resource type="StyleBoxTexture" id="sb_panel"]
+content_margin_left = 16.0
+content_margin_top = 12.0
+content_margin_right = 16.0
+content_margin_bottom = 12.0
+texture = ExtResource("t_pm")
+texture_margin_left = 36.0
+texture_margin_top = 36.0
+texture_margin_right = 36.0
+texture_margin_bottom = 36.0
+
+[resource]
+default_font = ExtResource("f_med")
+default_font_size = 18
+Button/colors/font_color = Color(0.88, 0.97, 1, 1)
+Button/colors/font_disabled_color = Color(0.5, 0.57, 0.64, 1)
+Button/colors/font_hover_color = Color(1, 1, 1, 1)
+Button/colors/font_pressed_color = Color(1, 1, 1, 1)
+Button/styles/disabled = SubResource("sb_bd")
+Button/styles/focus = SubResource("sb_empty")
+Button/styles/hover = SubResource("sb_bh")
+Button/styles/normal = SubResource("sb_bn")
+Button/styles/pressed = SubResource("sb_bp")
+CheckButton/colors/font_color = Color(0.9, 0.96, 1, 1)
+Label/colors/font_color = Color(0.9, 0.96, 1, 1)
+PanelContainer/styles/panel = SubResource("sb_panel")

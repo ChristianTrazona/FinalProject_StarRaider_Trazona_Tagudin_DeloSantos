@@ -1,0 +1,308 @@
+[gd_scene format=3 uid="uid://caibjo6a0rjr8"]
+
+[ext_resource type="Script" uid="uid://dom5jgmp3ni3o" path="res://scripts/gameplay/game_manager.gd" id="1_manager"]
+[ext_resource type="PackedScene" uid="uid://npga5toiieub" path="res://scenes/player.tscn" id="2_player"]
+[ext_resource type="Script" uid="uid://ccur6epqd45ca" path="res://scripts/gameplay/obstacle_spawner.gd" id="3_spawner"]
+[ext_resource type="Script" uid="uid://bi2n0njvqo876" path="res://scripts/ui/ui.gd" id="4_ui"]
+[ext_resource type="Theme" uid="uid://diqny68jpcgvl" path="res://themes/ui_theme.tres" id="5_theme"]
+[ext_resource type="Script" uid="uid://ujvy8uudk5qw" path="res://scripts/data/difficulty_data.gd" id="6_difficulty"]
+[ext_resource type="Texture2D" uid="uid://8wy562lfiqtx" path="res://assets/space_game_bg.jpg" id="7_gamebg"]
+[ext_resource type="FontFile" uid="uid://m4fl7jasgv3x" path="res://assets/fonts/Poppins-BoldItalic.ttf" id="20_titlefont"]
+[ext_resource type="AudioStream" uid="uid://sejb4gc2two0" path="res://audio/background_music.wav" id="31_music"]
+[ext_resource type="PackedScene" path="res://scenes/audio_settings.tscn" id="32_audio_settings"]
+[ext_resource type="AudioStream" uid="uid://qn83n3i4ffha" path="res://audio/jump.wav" id="33_jump"]
+[ext_resource type="AudioStream" uid="uid://doxy0s8ukw48v" path="res://audio/score.wav" id="34_score"]
+[ext_resource type="AudioStream" uid="uid://bt7pfxaqld43m" path="res://audio/hit.wav" id="35_hit"]
+
+[node name="RocketRun" type="Node2D" unique_id=289943457]
+script = ExtResource("1_manager")
+
+[node name="SpaceBackground" type="ParallaxBackground" parent="." unique_id=1495586486]
+
+[node name="FarLayer" type="ParallaxLayer" parent="SpaceBackground" unique_id=608760039]
+motion_scale = Vector2(0.12, 1)
+motion_mirroring = Vector2(1920, 0)
+
+[node name="SpacePicture" type="Sprite2D" parent="SpaceBackground/FarLayer" unique_id=292258182]
+texture = ExtResource("7_gamebg")
+centered = false
+
+[node name="MidLayer" type="ParallaxLayer" parent="SpaceBackground" unique_id=1124283533]
+motion_scale = Vector2(0.38, 1)
+motion_mirroring = Vector2(960, 0)
+
+[node name="StarA" type="Polygon2D" parent="SpaceBackground/MidLayer" unique_id=1496132120]
+position = Vector2(95, 75)
+color = Color(0.64, 0.82, 1, 1)
+polygon = PackedVector2Array(-4, 0, 0, -7, 4, 0, 0, 7)
+
+[node name="StarB" type="Polygon2D" parent="SpaceBackground/MidLayer" unique_id=299495746]
+position = Vector2(315, 305)
+color = Color(0.64, 0.82, 1, 1)
+polygon = PackedVector2Array(-4, 0, 0, -7, 4, 0, 0, 7)
+
+[node name="StarC" type="Polygon2D" parent="SpaceBackground/MidLayer" unique_id=737833500]
+position = Vector2(590, 125)
+color = Color(0.64, 0.82, 1, 1)
+polygon = PackedVector2Array(-4, 0, 0, -7, 4, 0, 0, 7)
+
+[node name="StarD" type="Polygon2D" parent="SpaceBackground/MidLayer" unique_id=2063381233]
+position = Vector2(860, 420)
+color = Color(0.64, 0.82, 1, 1)
+polygon = PackedVector2Array(-4, 0, 0, -7, 4, 0, 0, 7)
+
+[node name="NearLayer" type="ParallaxLayer" parent="SpaceBackground" unique_id=691539247]
+motion_scale = Vector2(0.8, 1)
+motion_mirroring = Vector2(960, 0)
+
+[node name="SmallStarA" type="Polygon2D" parent="SpaceBackground/NearLayer" unique_id=139866092]
+position = Vector2(230, 160)
+polygon = PackedVector2Array(-2, 0, 0, -4, 2, 0, 0, 4)
+
+[node name="SmallStarB" type="Polygon2D" parent="SpaceBackground/NearLayer" unique_id=1936234952]
+position = Vector2(465, 455)
+polygon = PackedVector2Array(-2, 0, 0, -4, 2, 0, 0, 4)
+
+[node name="SmallStarC" type="Polygon2D" parent="SpaceBackground/NearLayer" unique_id=1323048650]
+position = Vector2(760, 260)
+polygon = PackedVector2Array(-2, 0, 0, -4, 2, 0, 0, 4)
+
+[node name="Player" parent="." unique_id=1098009604 instance=ExtResource("2_player")]
+position = Vector2(170, 270)
+
+[node name="ObstacleSpawner" type="Node2D" parent="." unique_id=2044808272]
+script = ExtResource("3_spawner")
+
+[node name="DifficultyData" type="Node" parent="." unique_id=1729480030]
+script = ExtResource("6_difficulty")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=634904901]
+process_mode = 3
+script = ExtResource("4_ui")
+
+[node name="Screen" type="Control" parent="UI" unique_id=1616963208]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("5_theme")
+
+[node name="HudMargin" type="Control" parent="UI/Screen" unique_id=2090428069]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HudLayout" type="Control" parent="UI/Screen/HudMargin" unique_id=1599570532]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TopBar" type="Control" parent="UI/Screen/HudMargin/HudLayout" unique_id=1439382716]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ScoreLabel" type="Label" parent="UI/Screen/HudMargin/HudLayout/TopBar" unique_id=1040357936]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.5
+offset_left = 24.0
+offset_top = 18.0
+offset_right = -36.0
+offset_bottom = 62.0
+theme_override_colors/font_outline_color = Color(0.02, 0.04, 0.12, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("20_titlefont")
+theme_override_font_sizes/font_size = 22
+text = "Best Score: 0"
+
+[node name="SpeedLabel" type="Label" parent="UI/Screen/HudMargin/HudLayout/TopBar" unique_id=1588247946]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 38)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.62
+anchor_right = 0.85
+offset_top = 20.0
+offset_bottom = 58.0
+theme_override_colors/font_outline_color = Color(0.02, 0.04, 0.12, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 18
+text = "Speed: x1.0"
+horizontal_alignment = 2
+
+[node name="PauseButton" type="Button" parent="UI/Screen/HudMargin/HudLayout/TopBar" unique_id=1144605646]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(80, 46)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -104.0
+offset_top = 16.0
+offset_right = -24.0
+offset_bottom = 62.0
+text = "Pause"
+
+[node name="GameOverOverlay" type="ColorRect" parent="UI/Screen" unique_id=1503729726]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.019607844, 0.039215688, 0.12156863, 0.8156863)
+
+[node name="OverlayCenter" type="Control" parent="UI/Screen/GameOverOverlay" unique_id=1395148597]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="OverlayPanel" type="PanelContainer" parent="UI/Screen/GameOverOverlay/OverlayCenter" unique_id=289662697]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(450, 340)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -225.0
+offset_top = -170.0
+offset_right = 225.0
+offset_bottom = 170.0
+
+[node name="OverlayLayout" type="Control" parent="UI/Screen/GameOverOverlay/OverlayCenter/OverlayPanel" unique_id=1601056673]
+layout_mode = 2
+
+[node name="HeadingLabel" type="Label" parent="UI/Screen/GameOverOverlay/OverlayCenter/OverlayPanel/OverlayLayout" unique_id=1449378181]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 8.0
+offset_bottom = 56.0
+theme_override_colors/font_outline_color = Color(0.95, 0.5, 0.12, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("20_titlefont")
+theme_override_font_sizes/font_size = 42
+text = "Star Raiders"
+horizontal_alignment = 1
+
+[node name="DetailLabel" type="Label" parent="UI/Screen/GameOverOverlay/OverlayCenter/OverlayPanel/OverlayLayout" unique_id=1209417882]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 12.0
+offset_top = 64.0
+offset_right = -12.0
+offset_bottom = 148.0
+theme_override_font_sizes/font_size = 18
+text = "Dodge asteroids and collect stars!"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="NextGoalLabel" type="Label" parent="UI/Screen/GameOverOverlay/OverlayCenter/OverlayPanel/OverlayLayout" unique_id=471185961]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 12.0
+offset_top = 150.0
+offset_right = -12.0
+offset_bottom = 180.0
+theme_override_colors/font_color = Color(0.65, 0.83, 1, 1)
+theme_override_font_sizes/font_size = 14
+text = "Next score goal: 25  |  15 more stars to Blue Plasma"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="ActionButtons" type="Control" parent="UI/Screen/GameOverOverlay/OverlayCenter/OverlayPanel/OverlayLayout" unique_id=1656351796]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 186.0
+offset_bottom = 244.0
+
+[node name="ActionButton" type="Button" parent="UI/Screen/GameOverOverlay/OverlayCenter/OverlayPanel/OverlayLayout/ActionButtons" unique_id=1818425865]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(190, 58)
+layout_mode = 1
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -95.0
+offset_right = 95.0
+theme_override_font_sizes/font_size = 24
+text = "Tap to Start"
+
+[node name="MainMenuButton" type="Button" parent="UI/Screen/GameOverOverlay/OverlayCenter/OverlayPanel/OverlayLayout/ActionButtons" unique_id=1698989844]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(190, 58)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+theme_override_font_sizes/font_size = 24
+text = "Main Menu"
+
+[node name="AudioSettingsButton" type="Button" parent="UI/Screen/GameOverOverlay/OverlayCenter/OverlayPanel/OverlayLayout" unique_id=317844968]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(220, 48)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -110.0
+offset_top = 250.0
+offset_right = 110.0
+offset_bottom = 298.0
+text = "Audio Settings"
+
+[node name="AudioSettings" parent="UI/Screen" unique_id=146197220 instance=ExtResource("32_audio_settings")]
+layout_mode = 1
+
+[node name="JumpAudio" type="AudioStreamPlayer" parent="." unique_id=1855659308]
+unique_name_in_owner = true
+stream = ExtResource("33_jump")
+
+[node name="ScoreAudio" type="AudioStreamPlayer" parent="." unique_id=1298809873]
+unique_name_in_owner = true
+stream = ExtResource("34_score")
+
+[node name="HitAudio" type="AudioStreamPlayer" parent="." unique_id=136441388]
+unique_name_in_owner = true
+stream = ExtResource("35_hit")
+
+[node name="BackgroundMusic" type="AudioStreamPlayer" parent="." unique_id=1372640181]
+unique_name_in_owner = true
+stream = ExtResource("31_music")
+volume_db = -9.0

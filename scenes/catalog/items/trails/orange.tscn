@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/data/shop_catalog_item.gd" id="1_item"]
+
+[node name="Orange" type="Node2D"]
+script = ExtResource("1_item")
+category = "trail"
+item_id = "orange"
+item_name = "Orange Flame"
+item_color = Color(1.0, 0.62352941, 0.2627451, 1.0)
+description = "A classic burning engine flame."
+trail_flame = Array[Color]([Color(1.0, 0.95686275, 0.76078431, 1.0), Color(1.0, 0.69411765, 0.23137255, 1.0), Color(1.0, 0.35294118, 0.07843137, 1.0), Color(0.35, 0.06, 0.0, 0.0)])
+trail_spark = Array[Color]([Color(1.0, 0.87843137, 0.54117647, 1.0), Color(1.0, 0.4, 0.1, 0.0)])

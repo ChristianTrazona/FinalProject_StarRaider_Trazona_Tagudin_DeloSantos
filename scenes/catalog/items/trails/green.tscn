@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/data/shop_catalog_item.gd" id="1_item"]
+
+[node name="Green" type="Node2D"]
+script = ExtResource("1_item")
+category = "trail"
+item_id = "green"
+item_name = "Toxic Green"
+price = 25
+item_color = Color(0.33333333, 0.90980392, 0.54117647, 1.0)
+description = "Toxic green fire with drifting embers."
+trail_flame = Array[Color]([Color(0.94901961, 1.0, 0.84705882, 1.0), Color(0.49019608, 1.0, 0.41568627, 1.0), Color(0.09803922, 0.72156863, 0.29019608, 1.0), Color(0.0, 0.4, 0.1, 0.0)])
+trail_spark = Array[Color]([Color(0.84705882, 1.0, 0.62745098, 1.0), Color(0.1, 0.8, 0.3, 0.0)])

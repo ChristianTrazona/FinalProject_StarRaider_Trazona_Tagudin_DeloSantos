@@ -1,0 +1,12 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/star_icon.gd" id="1_icon"]
+
+[node name="StarIcon" type="Control"]
+mouse_filter = 2
+script = ExtResource("1_icon")
+
+[node name="Star" type="Polygon2D" parent="."]
+position = Vector2(12, 12)
+polygon = PackedVector2Array(0, -12, 4.369, -3.173, 11.413, -3.708, 5.141, 1.668, 7.053, 9.708, 0, 5.4, -7.053, 9.708, -5.141, 1.668, -11.413, -3.708, -4.369, -3.173)
+color = Color(1, 0.82, 0.25, 1)
